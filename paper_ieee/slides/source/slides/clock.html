@@ -19,6 +19,7 @@
 <p style="font-size:24px;line-height:1.4;color:#4A5568">Stock: 72–83 % of late ticks coincided with a setpoint arrival (base rate 11.7 %). Tuned: 0 late ticks.</p>
 </div>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Zephyr: lower number = higher priority · stress-ng tiers, 3–4 runs each · phase5d/compare_configs.md, ipc_attribution.md · 11</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Zephyr: lower number = higher priority · stress-ng tiers, 3–4 runs each · phase5d/compare_configs.md, ipc_attribution.md</p>
+<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">11</p>
 <aside>About 1.5 minutes. An RTOS is not real-time by itself. With library defaults the communication thread outranks the control loop, so each incoming setpoint delayed the tick by up to 0.8 ms. One call raising the loop above it brought the cost down to about 8 µs, roughly 100 times better.</aside>
 </section>
