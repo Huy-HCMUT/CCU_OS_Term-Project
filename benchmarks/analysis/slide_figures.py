@@ -13,6 +13,9 @@ background, fixed colour per configuration, 1 ms deadline dashed):
   chain_delay.png     tick-to-drive delay and Linux-to-MCU round trip (drive_long.csv)
 
     python benchmarks/analysis/slide_figures.py [--results results] [--out results/slides]
+
+The committed PNGs were drawn with the Inter font. Without Inter installed, matplotlib
+falls back to DejaVu Sans: the charts then look slightly different, with the same numbers.
 """
 
 from __future__ import annotations

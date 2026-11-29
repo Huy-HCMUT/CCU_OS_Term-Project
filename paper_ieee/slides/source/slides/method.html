@@ -1,0 +1,29 @@
+<section id="method" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Method</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">One lateness measure, synthetic and realistic loads</h2>
+<div style="display:flex;gap:40px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:30px;font-weight:600">Measurement</h3>
+<p style="font-family:'IBM Plex Mono', 'Courier New', monospace;font-size:26px;background:#ECEAE3;padding:18px 24px;border-radius:12px">L_k = (t_k − R_k) − min(t − R)</p>
+<ul style="font-size:25px;line-height:1.45;color:#4A5568">
+<li>R_k: fixed release time of tick k</li>
+<li>Same measure on Linux and MCU</li>
+<li>Miss: lateness above 1 ms</li>
+<li>Compared per 10,000-tick block</li>
+<li>95 % intervals on every headline</li>
+</ul>
+</div>
+<div style="flex:1.35;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:30px;font-weight:600">Loads</h3>
+<table style="font-size:24px;color:#14213D">
+<tr><th style="width:20%;text-align:left">Load</th><th style="width:46%;text-align:left">What runs on Linux</th><th style="width:34%;text-align:left">Measured</th></tr>
+<tr><td>stress-ng</td><td>Busy programs on core 0 or all cores</td><td>100 % on loaded cores</td></tr>
+<tr style="background:#ECEAE3"><td>rnet</td><td>Bulk Wi-Fi TCP from the PC</td><td>5.8–6.8 MB/s</td></tr>
+<tr><td>rdeploy</td><td>Vibration stream into a CNN in Docker</td><td>11.7 inferences/s; board 64 % busy</td></tr>
+<tr style="background:#ECEAE3"><td>rboth</td><td>Both at once</td><td>board 71 % busy</td></tr>
+</table>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Linux runs 180,000 ticks, MCU runs 10,000 (memory) · 2–4 repeats per condition · all 60 load checks passed · 6</p>
+<aside>About 1.5 minutes. Two points: the same lateness measure for every configuration, and per-block comparison because MCU runs are 18 times shorter. stress-ng only creates busy programs; the realistic loads also make the kernel work, which is what matters later.</aside>
+</section>

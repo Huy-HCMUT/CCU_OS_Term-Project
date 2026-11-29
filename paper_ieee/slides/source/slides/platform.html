@@ -1,0 +1,50 @@
+<section id="platform" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Test bench</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">One board, two chips, two operating systems</h2>
+<div style="display:flex;gap:20px;align-items:center">
+<div style="width:250px;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border:2px solid #9AA5BA;padding:24px;border-radius:16px">
+<h3 style="font-size:30px;font-weight:600">PC</h3>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">Starts runs over USB; sends the Wi-Fi load and the vibration stream</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<x-shape kind="arrow-right" style="width:84px;height:40px;background:#6B7280"></x-shape>
+<p style="font-size:24px;color:#6B7280">Wi-Fi</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;border:3px solid #14213D;padding:24px;border-radius:16px">
+<h3 style="font-size:30px;font-weight:600">Device under test · UNO Q #1</h3>
+<div style="display:flex;flex-direction:column;gap:6px;border-left:8px solid #2a78d6;background:#F3F6FB;padding:14px 20px;border-radius:8px">
+<p style="font-size:26px;font-weight:600">Qualcomm QRB2210 · Linux</p>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">4× Cortex-A53 at 2.016 GHz · Debian 13 · kernel 6.16 PREEMPT, not PREEMPT_RT · runs the load and the loop in A, B, B-iso</p>
+</div>
+<p style="font-size:24px;color:#4A5568;background:#ECEAE3;padding:6px 16px;border-radius:999px;align-self:center">RouterBridge: RPC over an internal serial link</p>
+<div style="display:flex;flex-direction:column;gap:6px;border-left:8px solid #1baf7a;background:#F1FAF6;padding:14px 20px;border-radius:8px">
+<p style="font-size:26px;font-weight:600">STM32U585 · Zephyr</p>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">Cortex-M33 at 160 MHz · runs the loop in C · DWT cycle counter</p>
+</div>
+</div>
+<div style="width:520px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;gap:16px;align-items:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+<x-shape kind="arrow-right" style="width:72px;height:34px;background:#6B7280"></x-shape>
+<p style="font-size:24px;color:#6B7280">D2</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#FFFFFF;border:2px solid #9AA5BA;padding:20px;border-radius:16px">
+<h3 style="font-size:28px;font-weight:600">Referee · UNO Q #2</h3>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">Times every tick pulse with its own DWT counter</p>
+</div>
+</div>
+<div style="display:flex;gap:16px;align-items:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+<x-shape kind="arrow-right" style="width:72px;height:34px;background:#6B7280"></x-shape>
+<p style="font-size:24px;color:#6B7280">D3</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#FFFFFF;border:2px solid #C2410C;padding:20px;border-radius:16px">
+<h3 style="font-size:28px;font-weight:600">Drive emulator · UNO Q #3</h3>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">Decodes the 500 Hz PWM speed command and checks every value</p>
+</div>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">D2: 500 µs tick pulse · D3: speed command as PWM duty · all grounds joined · 4</p>
+<aside>About 1.5 minutes. Left to right: the PC drives the load; the DUT has both chips; the referee checks the MCU’s timing from outside; the drive emulator checks every command. Mention early that the kernel is the stock PREEMPT kernel.</aside>
+</section>

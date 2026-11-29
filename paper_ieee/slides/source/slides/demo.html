@@ -1,0 +1,48 @@
+<section id="demo" data-transition="fade" style="background:#14213D;color:#F7F6F2;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#F59E5B">Recorded demo · about 3 minutes</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Recorded demo: watch the deadline hold while Linux is busy</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<p style="font-size:22px;color:#9AA5BA">The video, drawn to scale (about 2.5 minutes, no sound; we narrate)</p>
+<div style="display:flex;gap:8px;height:112px">
+<div style="flex:15;min-width:200px;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#22325A;padding:12px 16px;border-radius:10px">
+<p style="font-size:22px;font-weight:600">1 · Title card</p>
+<p style="font-size:20px;color:#9AA5BA">15 s</p>
+</div>
+<div style="flex:17;min-width:230px;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#1E4A40;border-top:6px solid #1baf7a;padding:12px 16px;border-radius:10px">
+<p style="font-size:22px;font-weight:600">2 · Drive-board light</p>
+<p style="font-size:20px;color:#9AA5BA">17 s</p>
+</div>
+<div style="flex:103;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#2A3F6B;border-top:6px solid #F5B841;padding:12px 16px;border-radius:10px">
+<p style="font-size:22px;font-weight:600">3 · Animated chart: one lane each for A, B and C, at real speed</p>
+<p style="font-size:20px;color:#9AA5BA">103 s, full screen</p>
+</div>
+<div style="flex:15;min-width:200px;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#22325A;padding:12px 16px;border-radius:10px">
+<p style="font-size:22px;font-weight:600">4 · Closing card</p>
+<p style="font-size:20px;color:#9AA5BA">15 s</p>
+</div>
+</div>
+</div>
+<div style="display:flex;gap:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#1B2A4A;border-left:8px solid #1baf7a;padding:24px 28px;border-radius:12px">
+<h3 style="font-size:30px;font-weight:600">① The drive board’s light</h3>
+<p style="font-size:24px;line-height:1.4;color:#C9D1E0">Board 3 stands in for the motor drive. Its light shows each speed command it receives over the wire.</p>
+<div style="display:flex;gap:16px">
+<p style="font-size:24px;background:#0F2E25;border:2px solid #1baf7a;padding:6px 16px;border-radius:999px">green = 100 % speed</p>
+<p style="font-size:24px;background:#3A1A1A;border:2px solid #E5484D;padding:6px 16px;border-radius:999px">red = 60 % speed</p>
+</div>
+</div>
+<div style="flex:1.25;display:flex;flex-direction:column;gap:14px;background:#1B2A4A;border-left:8px solid #F5B841;padding:24px 28px;border-radius:12px">
+<h3 style="font-size:30px;font-weight:600">② Three separate 100 s runs, same board</h3>
+<p style="font-size:24px;line-height:1.4;color:#C9D1E0">A, B and C each ran alone. Network traffic + CNN switch on after 30 s (yellow line); the dashed line is the 1 ms deadline.</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:12px"><p style="width:44px;font-size:22px;font-weight:600">A</p><div style="flex:1;height:14px;background:#2A3F6B;border-radius:4px;display:flex"><div style="width:30%;border-right:4px solid #F5B841"></div><div style="flex:1;background:#4A4220;border-radius:0 4px 4px 0"></div></div></div>
+<div style="display:flex;align-items:center;gap:12px"><p style="width:44px;font-size:22px;font-weight:600">B</p><div style="flex:1;height:14px;background:#2A3F6B;border-radius:4px;display:flex"><div style="width:30%;border-right:4px solid #F5B841"></div><div style="flex:1;background:#4A4220;border-radius:0 4px 4px 0"></div></div></div>
+<div style="display:flex;align-items:center;gap:12px"><p style="width:44px;font-size:22px;font-weight:600">C</p><div style="flex:1;height:14px;background:#2A3F6B;border-radius:4px;display:flex"><div style="width:30%;border-right:4px solid #F5B841"></div><div style="flex:1;background:#4A4220;border-radius:0 4px 4px 0"></div></div></div>
+<div style="display:flex;gap:12px"><p style="width:44px"></p><p style="flex:1;font-size:20px;color:#9AA5BA">0 s · load on at 30 s · 100 s</p></div>
+</div>
+</div>
+</div>
+<p style="font-size:26px;line-height:1.4;font-style:italic;color:#F7F6F2">Each loop ran alone for 100 s on the same board with the same load; the paper’s results come from 30-minute runs, 2 repeats each.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#9AA5BA">Nothing runs live · fallback: replay of the paper’s 30-minute runs (results/replay/) · 13</p>
+<aside>About 3 minutes. Say first that the demo was recorded on our bench and nothing runs live: each loop ran alone for 100 s on the same board with the same load, switched on after 30 s, and the paper’s numbers come from 30-minute runs with 2 repeats. Tell the room what to watch (the light, then the three lanes after the yellow line), then play the video, about 2.5 minutes. If the file will not play, show the replay of the paper’s runs instead.</aside>
+</section>

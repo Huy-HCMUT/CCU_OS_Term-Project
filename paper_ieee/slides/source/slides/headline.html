@@ -1,0 +1,25 @@
+<section id="headline" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Results · realistic load</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Under network + CNN, only the MCU stays far below 1 ms</h2>
+<div style="display:flex;gap:32px;align-items:center">
+<div style="background:#FFFFFF;border-radius:16px;padding:16px">
+<img src="/_blob/3a83102086ee135e37733087a1065f38" alt="Typical worst case per 10,000 ticks with 95 percent intervals for A, B, B-iso and C under rnet, rdeploy and rboth, log scale with the 1 ms deadline: under rboth A 5.6 ms, B-iso 1.5 ms, B 312 microseconds, C 9.1 microseconds" style="width:1000px;height:589px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px;background:#14213D;color:#F7F6F2;padding:20px 24px;border-radius:12px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1">34×</p>
+<p style="font-size:24px;line-height:1.35;color:#C9D1E0">C below B under rboth (range 18–103×)</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#14213D;color:#F7F6F2;padding:20px 24px;border-radius:12px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1">619×</p>
+<p style="font-size:24px;line-height:1.35;color:#C9D1E0">C below A under rboth (528–797×)</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FFFFFF;padding:20px 24px;border-radius:12px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1">19×</p>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">smallest gap: C below B, CNN alone (16–24×)</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Dot: median worst case of 10,000-tick blocks; bar: 95 % bootstrap interval (C: its 2 blocks) · headline_stats.md · 8</p>
+<aside>About 2 minutes. Compared fairly, per 10,000 ticks. Default Linux sits in the milliseconds whenever the CNN runs. SCHED_FIFO crosses the deadline once network traffic is added. The reserved core is worse than plain SCHED_FIFO. The MCU stays near 10 µs everywhere. The ratios come with ranges: the gap to SCHED_FIFO is large but its exact size is uncertain.</aside>
+</section>

@@ -2,7 +2,7 @@
 
 ## 1. Can one board run heavy analytics and still hit a 10 ms deadline?
 
-About 1 minute. Introduce the question and the team: Huy built and ran everything on the boards; An-Rui (Akash) did the analysis, statistics, report and slides.
+About 1 minute. Introduce the question and the team: Huy (阮冠威) built and ran everything on the boards; An-Rui (彭安瑞, Akash) did the analysis, statistics, report and slides.
 
 ## 2. Prescriptive maintenance puts a hard deadline in the loop
 
@@ -48,9 +48,9 @@ About 1.5 minutes. An RTOS is not real-time by itself. With library defaults the
 
 About 2 minutes. Follow one command from left to right. The drive board checked all 1,920: none lost, wrong or duplicated. The green bars do not move with load because the PWM sets that delay. Only the setpoint’s trip from Linux grows under load, and the loop never waits for it.
 
-## 13. Watch the deadline hold while Linux is busy
+## 13. Recorded demo: watch the deadline hold while Linux is busy
 
-About 4 minutes. Run the live demo; if the boards or the room’s Wi-Fi misbehave, play the replay video instead. The point to land: with the loop on the MCU, a full Linux load does not move the tick.
+About 3 minutes. Say first that the demo was recorded on our bench and nothing runs live: each loop ran alone for 100 s on the same board with the same load, switched on after 30 s, and the paper’s numbers come from 30-minute runs with 2 repeats. Tell the room what to watch (the light, then the three lanes after the yellow line), then play the video, about 2.5 minutes. If the file will not play, show the replay of the paper’s runs instead.
 
 ## 14. What our results do not show
 
