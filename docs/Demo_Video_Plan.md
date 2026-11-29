@@ -1,6 +1,6 @@
 # Demo Video Plan (the M3 demo, recorded)
 
-A ≈ 2.5 minute video, played at slide 16 on Dec 1; nothing runs live on the bench, so the classroom Wi-Fi and boards cannot fail during the talk. Rule: **one idea per clip, one thing to look at.**
+A ≈ 2.5 minute video, played at slide 13 on Dec 1; nothing runs live on the bench, so the classroom Wi-Fi and boards cannot fail during the talk. Rule: **one idea per clip, one thing to look at.**
 
 1. **Title card** (≈ 15 s).
 2. **Drive-board light** (≈ 17 s): the emulated motor drive (board 3) lights green or red for each speed command it receives from the controller board. It shows that the commands reach the drive.
@@ -18,11 +18,11 @@ The replay rendered from the committed 30-minute runs (`results/replay/replay_rb
 - **O5 — One set of numbers.** Plot numbers come from the render's `demo_summary.md`; clip 2's drive line from the filmed take's own drive check; paper numbers only on the closing card, labelled `From the paper (30-minute runs, 2 repeats)`.
 - **O6 — Data safety.** Nothing under `results/raw/` is created, changed or overwritten. Demo data live in `results/demo/` and are never read by the paper's analysis scripts.
 - **O7 — Repeatable.** One command records a take, one command renders the plot video; clip 2's cut is computed from one noted time, not chosen by eye.
-- **O8 — Same method as the report, differences stated.** Each run uses the report's flags, apps, governor and heaviest realistic load. What differs from the report (100 s instead of 30 min, load switched on at 30 s instead of from the start, one take instead of 2 repeats) is said on slide 16 and on the title card. For the take filmed in clip 2, board 3 runs `drive_emu_led` instead of `drive_emu` (same capture, plus the light); the controller board's measured app is unchanged.
+- **O8 — Same method as the report, differences stated.** Each run uses the report's flags, apps, governor and heaviest realistic load. What differs from the report (100 s instead of 30 min, load switched on at 30 s instead of from the start, one take instead of 2 repeats) is said on slide 13 and on the title card. For the take filmed in clip 2, board 3 runs `drive_emu_led` instead of `drive_emu` (same capture, plus the light); the controller board's measured app is unchanged.
 
 ## The four clips
 
-1. **Title card (≈ 15 s, Akash):** the question *"Can one board run heavy analytics and still hit a 10 ms deadline?"* and the slide-16 text: `Each loop ran alone for 100 s on the same board with the same load; the load switches on after 30 s. The paper's results come from 30-minute runs, 2 repeats each.`
+1. **Title card (≈ 15 s, Akash):** the question *"Can one board run heavy analytics and still hit a 10 ms deadline?"* and the slide-13 text: `Each loop ran alone for 100 s on the same board with the same load; the load switches on after 30 s. The paper's results come from 30-minute runs, 2 repeats each.`
 2. **Drive-board light (17.1 s):** from the phone video of take C2 (fallback below).
    - Picture: board 3 close up, its LED3 and the wire from the controller board's D3 entering board 3's D8; the controller board out of frame.
    - What the viewer sees, per 8.53 s cycle of the replayed vibration data (100 windows × 85.33 ms): ≈ 6.4 s steady **green** (normal, inner-race and ball data: 100 % speed), ≈ 0.5 s steady **red** (outer-race fault: 60 % speed), ≈ 1.6 s red/green **flicker** (the fault signal sits at the rule's threshold, so the speed flips window by window). The FFT rule cuts the speed only for the outer-race fault, in 15 of its 25 windows.
@@ -61,7 +61,7 @@ All audio muted; the presenter narrates live.
 
 - Send directly (not via Git): `results/demo/video/demo_plot.mp4`, `demo_summary.md`, `demo_timeline.png`; clip 2's `camera.mp4` and `clip2_cut.txt` (start, end, drive-line numbers).
 - Order: title card → clip 2 → plot → closing card, texts as above word for word. The plot full screen and unscaled, nothing layered on it except the optional end caption. Cut clip 2 exactly at the times in `clip2_cut.txt`, not by eye. Mute all audio. Never write "at the same time" or "same moment". Numbers only from `demo_summary.md` and `clip2_cut.txt`.
-- Slide 16: change "LIVE DEMO" to a recorded demo, with the slide-16 text above.
+- Slide 13 already shows the recorded demo (PR #9). Its speaker note is the `<aside>` in `paper_ieee/slides/source/slides/demo.html`; `paper_ieee/slides/source/build.py` regenerates `speaker_notes.md` from it, so don't edit `speaker_notes.md` by hand.
 
 ## In class (Dec 1)
 

@@ -303,7 +303,7 @@ The design lesson matches how industry builds such cells: let the Digital Twin h
 | **[TBD]** | Akash (remote) | **[TBD: tasks this week]** |
 | Nov 25–28 | Huy | Record the demo takes: A, B and C each alone with the load switched on mid-run, 2 rounds (`docs/Demo_Video_Plan.md`); buffer for any re-check |
 | Nov 29–30 | Akash | P5.5 slide deck (with Huy's figures and numbers) |
-| Dec 1 | Huy and Akash | P5.6 presentation and demo (recorded demo video, played at slide 16; nothing runs live) |
+| Dec 1 | Huy and Akash | P5.6 presentation and demo (recorded demo video, played at slide 13; nothing runs live) |
 | Dec–Jan 5 | both | M4 report (IEEE, ≤ 15 pages, results ≤ 8 pages) |
 
 **Scheduler wording (agreed Nov 18):** Config A is described as "`SCHED_OTHER`, Linux's default fair scheduler (EEVDF since 6.6, previously CFS)".
