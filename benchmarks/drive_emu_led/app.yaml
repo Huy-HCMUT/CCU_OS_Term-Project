@@ -1,0 +1,9 @@
+name: drive_emu_led
+description: "M3 demo: drive_emu + LED3 showing the received speed command"
+icon: ⚙️
+profiles:
+  default:
+    platforms:
+      - platform: arduino:zephyr
+default_profile: default
+

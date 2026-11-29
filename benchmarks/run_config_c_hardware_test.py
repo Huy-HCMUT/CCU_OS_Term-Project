@@ -22,6 +22,7 @@ BOARD_REPO = "/home/arduino/CCU_OS_Term-Project"
 REALLOAD_LOADS = ("rnet", "rdeploy", "rboth")
 _REALLOAD = {"procs": [], "raw_dir": None, "outdir": None, "active": False}
 _DRIVE = {"active": False}
+_HOOKS = {"after_trigger": None}  # M3 demo take (benchmarks/demo/run_demo_take.py); None = no effect
 
 def run_adb(device, cmd):
     res = subprocess.run([ADB, "-s", device, "shell", cmd], capture_output=True, text=True)
@@ -567,6 +568,8 @@ def run_dual_benchmark(sample_count=10000, stress_pct=0, tag=None, variant=None,
         print(f"      DUT trigger response: {out}")
         if strict and out.strip() != "1":
             _abort_run(f"DUT did not start the pulses (start_zephyr_pulses returned '{out}').", dut, tag, stress_pct, is_ipc)
+        if _HOOKS["after_trigger"] is not None:
+            _HOOKS["after_trigger"]()
 
         # Wait for test to complete (10 ms per pulse + 2.5s overhead)
         wait_time = (sample_count * 0.010) + 2.5

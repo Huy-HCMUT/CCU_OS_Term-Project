@@ -62,7 +62,7 @@ About 1.5 minutes. The drive board checked every command: all 1,920 speed comman
 
 ## 16. Watch the deadline hold while Linux is busy
 
-About 5 minutes. Draft demo plan built around the config_c_demo app; Huy to confirm which steps the board setup can show live. Keep a recorded backup in case the boards or the classroom Wi-Fi misbehave. The point to land: with the loop on the MCU, a full Linux load does not move the tick, while the same load visibly hurts the default-scheduler loop.
+About 5 minutes. Play the recorded demo video (design in docs/Demo_Video_Plan.md); nothing runs live. Say first that it was recorded on our bench: each loop (A, B, C) ran alone for 100 s on the same board with the same realistic load, switched on after 30 s, and the three runs are shown as three lanes of one plot; the paper's numbers come from 30-minute runs, 2 repeats each. First comes the drive board: its light shows each speed command it receives over the wire (green full speed, red cut to 60 % when the vibration shows the outer-race fault; where it flickers, the fault signal sits at the rule's threshold), so the commands reach the drive. Then the plot. The point to land: when the load switches on, the default-scheduler loop (A) misses deadlines, the real-time-priority loop (B) gets close to the deadline, and the MCU loop (C) does not move. Don't say the three ran "at the same time". If asked why separate runs: it is the paper's method, each configuration alone.
 
 ## 17. What our results do not show
 

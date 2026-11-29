@@ -876,3 +876,21 @@ def test_known_modes_accepted(cli_mod, mode, expected):
 def test_cli_valid_args_parse(cli_mod):
     assert cli_mod._parse_cli_args(["ACT-rnet", "500", "--rep", "2", "--dut-ip", "10.0.0.2", "--pc-ip=10.0.0.3"]) == (
         "act-rnet", 500, 2, True, "10.0.0.2", "10.0.0.3")
+
+
+def test_after_trigger_hook_called_once(harness_env):
+    mod, record, recorded, _ = harness_env
+    seen_lengths = []
+
+    def hook():
+        seen_lengths.append(len(recorded))
+
+    mod._HOOKS["after_trigger"] = hook
+    try:
+        record(sample_count=20, stress_pct=0, tag="0_act_tuned", variant="act")
+    finally:
+        mod._HOOKS["after_trigger"] = None
+
+    assert len(seen_lengths) == 1
+    cmds_before_hook = _cmd_strings(recorded[: seen_lengths[0]])
+    assert "start_zephyr_pulses" in cmds_before_hook[-1]
