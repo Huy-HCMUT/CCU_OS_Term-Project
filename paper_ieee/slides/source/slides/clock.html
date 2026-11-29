@@ -1,0 +1,25 @@
+<section id="clock" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Why · MCU</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">On the MCU, one priority setting decided the result</h2>
+<div style="display:flex;gap:32px;align-items:center">
+<div style="background:#FFFFFF;border-radius:16px;padding:16px">
+<img src="/_blob/a471111d91089cc6a4eedd95824b22f5" alt="Worst-case lateness per run for four Config C variants on a log scale: stock priority without link 2.9 to 55 microseconds, stock with link 756 to 820 microseconds near the 1 ms deadline, tuned without link 1.5 to 2 microseconds, tuned with link 6.7 to 9 microseconds" style="width:1000px;height:520px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:20px 24px;border-radius:12px">
+<h3 style="font-size:26px;font-weight:600;color:#6B7280">Stock (library default)</h3>
+<p style="font-size:24px;background:#ECEAE3;padding:8px 14px;border-radius:8px">Bridge thread · priority 5</p>
+<p style="font-size:24px;background:#F1FAF6;padding:8px 14px;border-radius:8px;border-left:6px solid #1baf7a">Control loop · priority 14</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:20px 24px;border-radius:12px">
+<h3 style="font-size:26px;font-weight:600;color:#1baf7a">Tuned (one call in setup)</h3>
+<p style="font-size:24px;background:#F1FAF6;padding:8px 14px;border-radius:8px;border-left:6px solid #1baf7a">Control loop · priority 4</p>
+<p style="font-size:24px;background:#ECEAE3;padding:8px 14px;border-radius:8px">Bridge thread · priority 5</p>
+</div>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">Stock: 72–83 % of late ticks coincided with a setpoint arrival (base rate 11.7 %). Tuned: 0 late ticks.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Zephyr: lower number = higher priority · stress-ng tiers, 3–4 runs each · phase5d/compare_configs.md, ipc_attribution.md</p>
+<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">11</p>
+<aside>About 1.5 minutes. An RTOS is not real-time by itself. With library defaults the communication thread outranks the control loop, so each incoming setpoint delayed the tick by up to 0.8 ms. One call raising the loop above it brought the cost down to about 8 µs, roughly 100 times better.</aside>
+</section>

@@ -1,0 +1,24 @@
+<section id="idle" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Why · Linux</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Reserving a core moved the kernel’s work onto it</h2>
+<div style="background:#FFFFFF;border-radius:16px;padding:12px;display:flex;justify-content:center">
+<img src="/_blob/c8579e571dead234f95ae8d48e8c832c" alt="Kernel work on CPU 3 for B and B-iso under rnet, rdeploy and rboth: function-call interrupts per second 60 for B and 654 for B-iso under rboth; softirqs per second 219 and 437; core 3 busy 85 percent for B and 24 percent for B-iso" style="width:1600px;height:453px;object-fit:contain">
+</div>
+<div style="display:flex;gap:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#FFFFFF;border-left:8px solid #6250d6;padding:18px 24px;border-radius:12px">
+<h3 style="font-size:28px;font-weight:600">B-iso was worse than B</h3>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">rboth worst case 1.59–1.72 ms vs 1.45–1.54 ms; misses 0.23 % vs 0.025 %</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#FFFFFF;border-left:8px solid #6250d6;padding:18px 24px;border-radius:12px">
+<h3 style="font-size:28px;font-weight:600">On a core only 24 % busy</h3>
+<p style="font-size:24px;line-height:1.35;color:#4A5568">but with 11× the function-call interrupts and 2× the softirqs</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#14213D;color:#F7F6F2;padding:18px 24px;border-radius:12px">
+<h3 style="font-size:28px;font-weight:600">SCHED_FIFO ≠ kernel-proof</h3>
+<p style="font-size:24px;line-height:1.35;color:#C9D1E0">It preempts programs, not interrupt and softirq work</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Run averages, 2 repeats: consistent with, not proof of, each late tick’s cause · B is not pinned; “core 3” is a label</p>
+<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">10</p>
+<aside>About 2 minutes. The surprise: giving the loop its own core made it worse. That core received about eleven times more function-call interrupts and twice the softirqs, while being only 24 % busy. A priority-90 thread can push programs aside but not the kernel’s interrupt work, so what lands on the loop’s core matters more than how busy it looks.</aside>
+</section>
