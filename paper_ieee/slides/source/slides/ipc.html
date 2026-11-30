@@ -24,6 +24,6 @@
 </div>
 </div>
 <p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Setpoint and sequence number share one aligned 32-bit word: no lock, never torn · results/phase6b/drive.md</p>
-<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">12</p>
-<aside>About 2 minutes. Follow one command from left to right. The drive board checked all 1,920: none lost, wrong or duplicated. The green bars do not move with load because the PWM sets that delay. Only the setpoint’s trip from Linux grows under load, and the loop never waits for it.</aside>
+<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">11</p>
+<aside>About 1.5 minutes. Point at the 1,920: the drive board checked every command, none lost, wrong or duplicated. The green bars do not move with load because the PWM sets that delay; only the setpoint’s trip from Linux grows, and the loop never waits for it. Keep it short: the demo’s first clip shows the commands arriving.</aside>
 </section>

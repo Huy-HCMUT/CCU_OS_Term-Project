@@ -19,6 +19,6 @@
 </div>
 </div>
 <p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Run averages, 2 repeats: consistent with, not proof of, each late tick’s cause · B is not pinned; “core 3” is a label</p>
-<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">10</p>
+<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">9</p>
 <aside>About 2 minutes. The surprise: giving the loop its own core made it worse. That core received about eleven times more function-call interrupts and twice the softirqs, while being only 24 % busy. A priority-90 thread can push programs aside but not the kernel’s interrupt work, so what lands on the loop’s core matters more than how busy it looks.</aside>
 </section>
