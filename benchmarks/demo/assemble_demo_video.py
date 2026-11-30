@@ -10,8 +10,8 @@ The clips are not cut or scaled; they are re-encoded only so that all four parts
 H.264 stream. The cards fade in and out. There is no audio: the presenter narrates live.
 
 Narration captions: one at a time, timed to what is on screen, so the presenter can read
-them out. During the drive-board clip they sit in a large box at the upper left, over the
-top of the camera picture (table and breadboard, above the board and its light); during the
+them out. During the drive-board clip they sit in a large box at the bottom left, over the
+table below the board and its light; during the
 plot and the closing card, in a small box at the bottom right, below the axes. Neither box
 covers data. The title card has none. Their numbers come from results/demo/video/demo_summary.md. --no-captions
 builds the clean version.
@@ -51,9 +51,9 @@ PAD_X = 20
 # Bottom right, below the plot's axes (ticks end at y ~970) and right of its x-axis label
 # (ends at x ~1205); also clear of the closing card's text.
 SMALL = Box(x=1240, y=986, w=660, h=84, font_px=24, line_px=30, max_lines=2)
-# Upper left of the drive-board clip, under its "Board 3" label (ends at y ~64) and above
-# the board itself (starts at y ~300).
-LARGE = Box(x=16, y=78, w=928, h=200, font_px=42, line_px=54, max_lines=3)
+# Bottom left of the drive-board clip, over the table below the board (the board ends at
+# y ~760) and left of the controller board in the corner of the camera picture (x > ~650).
+LARGE = Box(x=16, y=836, w=630, h=230, font_px=40, line_px=50, max_lines=4)
 BOXES = {"led": LARGE, "plot": SMALL, "closing": SMALL}
 
 
