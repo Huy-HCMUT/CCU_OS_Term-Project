@@ -6,9 +6,11 @@
 <img src="/_blob/47932e683e01b3cd6d6729518d3fbfd4" alt="Worst-case lateness under stress-ng at four load tiers for A, B, B-iso and C on a log scale with the 1 ms deadline: A reaches 5 to 22 ms when loaded, B and B-iso stay between 0.1 and 1 ms, C stays near 8 microseconds" style="width:1000px;height:589px;object-fit:contain">
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;flex-direction:column;gap:8px;background:#14213D;color:#F7F6F2;padding:20px 24px;border-radius:12px">
-<p style="font-size:24px;line-height:1.4"><b style="color:#F59E5B">Test:</b> more busy programs, left to right</p>
-<p style="font-size:24px;line-height:1.4"><b style="color:#F59E5B">Read:</b> each dot is a run’s latest tick. Above the dashed line = missed.</p>
+<div style="display:flex;flex-direction:column;gap:10px;background:#14213D;color:#F7F6F2;padding:18px 24px;border-radius:12px">
+<h3 style="font-size:24px;font-weight:600;color:#F59E5B">What we test</h3>
+<p style="font-size:22px;line-height:1.35;color:#F7F6F2">We fill the Linux chip with dummy busy programs, more from left to right, and check whether the 10 ms loop still runs on time.</p>
+<h3 style="font-size:24px;font-weight:600;color:#F59E5B">How to read it</h3>
+<p style="font-size:22px;line-height:1.35;color:#F7F6F2">Each dot = the latest tick in a run; lower is better. Above the dashed line = missed the 1 ms limit. Each step up the scale = 10× later.</p>
 </div>
 <p style="font-size:26px;background:#FFFFFF;border-left:8px solid #2a78d6;padding:14px 22px;border-radius:12px"><b>A:</b> misses once busy, up to 22 ms</p>
 <p style="font-size:26px;background:#FFFFFF;border-left:8px solid #eb6834;padding:14px 22px;border-radius:12px"><b>B, B-iso:</b> 0 misses</p>
