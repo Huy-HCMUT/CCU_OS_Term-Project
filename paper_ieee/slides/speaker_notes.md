@@ -26,36 +26,32 @@ About 1.5 minutes. Two points: the same lateness measure for every configuration
 
 ## 7. Against busy programs, SCHED_FIFO holds the deadline
 
-About 1.5 minutes. The controlled reference first. Default Linux fails as soon as there is load. SCHED_FIFO looks fine here, because it simply preempts busy programs. That is why the next slide uses realistic load.
+About 1 minute. One sentence per colour: A fails as soon as there is load, B and B-iso hold, C stays flat near 8 µs. SCHED_FIFO looks fine here only because stress-ng creates busy programs, which it simply preempts. That is why the next slide uses realistic load.
 
-## 8. Under network + CNN, only the MCU stays far below 1 ms
+## 8. Under network + CNN, every Linux setup missed 1 ms
 
-About 2 minutes. Compared fairly, per 10,000 ticks. Default Linux sits in the milliseconds whenever the CNN runs. SCHED_FIFO crosses the deadline once network traffic is added. The reserved core is worse than plain SCHED_FIFO. The MCU stays near 10 µs everywhere. The ratios come with ranges: the gap to SCHED_FIFO is large but its exact size is uncertain.
+About 2 minutes. Compared fairly, per 10,000 ticks: default Linux sits in the milliseconds whenever the CNN runs; under rboth the reserved core is above the deadline and SCHED_FIFO’s worst blocks cross it; the MCU stays near 10 µs everywhere. The bottom row counts misses under rboth: every Linux setup missed, even SCHED_FIFO, about 1 tick in 4,000, and it is the network that breaks it (0 misses under the CNN alone). The MCU’s 0 misses only bound its rate at 0.015 %; the stronger evidence is its 10 µs worst case. The demo will show the same contrast.
 
-## 9. Every Linux setup missed the 1 ms deadline
-
-About 1.5 minutes. Every Linux configuration missed under rboth, even SCHED_FIFO (about 1 tick in 4,000). Read the three side notes: the network is what breaks SCHED_FIFO; default Linux’s two runs disagree; and the MCU’s zero misses only bound its rate, so the real evidence is its 10 µs worst case.
-
-## 10. Reserving a core moved the kernel’s work onto it
+## 9. Reserving a core moved the kernel’s work onto it
 
 About 2 minutes. The surprise: giving the loop its own core made it worse. That core received about eleven times more function-call interrupts and twice the softirqs, while being only 24 % busy. A priority-90 thread can push programs aside but not the kernel’s interrupt work, so what lands on the loop’s core matters more than how busy it looks.
 
-## 11. On the MCU, one priority setting decided the result
+## 10. On the MCU, one priority setting decided the result
 
 About 1.5 minutes. An RTOS is not real-time by itself. With library defaults the communication thread outranks the control loop, so each incoming setpoint delayed the tick by up to 0.8 ms. One call raising the loop above it brought the cost down to about 8 µs, roughly 100 times better.
 
-## 12. Every speed command reached the drive
+## 11. Every speed command reached the drive
 
-About 2 minutes. Follow one command from left to right. The drive board checked all 1,920: none lost, wrong or duplicated. The green bars do not move with load because the PWM sets that delay. Only the setpoint’s trip from Linux grows under load, and the loop never waits for it.
+About 1.5 minutes. Point at the 1,920: the drive board checked every command, none lost, wrong or duplicated. The green bars do not move with load because the PWM sets that delay; only the setpoint’s trip from Linux grows, and the loop never waits for it. Keep it short: the demo’s first clip shows the commands arriving.
 
-## 13. Recorded demo: watch the deadline hold while Linux is busy
+## 12. Recorded demo: watch the deadline hold while Linux is busy
 
-About 3 minutes. Say first that the demo was recorded on our bench and nothing runs live: each loop ran alone for 100 s on the same board with the same load, switched on after 30 s, and the paper’s numbers come from 30-minute runs with 2 repeats. Tell the room what to watch (the light, then the three lanes after the yellow line), then play the video, about 2.5 minutes. If the file will not play, show the replay of the paper’s runs instead.
+About 4 minutes. Say first that the demo was recorded on our bench and nothing runs live: each loop ran alone for 100 s on the same board with the same load, switched on after 30 s, and the paper’s numbers come from 30-minute runs with 2 repeats. Tell the room what to watch (the light, then the three lanes after the yellow line), then play the video, about 3 minutes 45 seconds. Captions at the bottom right of the video say what is happening; read them out as they appear. If the file will not play, show the replay of the paper’s runs instead.
 
-## 14. What our results do not show
+## 13. What our results do not show
 
 About 1.5 minutes. Four things our results do not show. First, the CNN in the realistic load has random weights: it is realistic background load, not a fault classifier, so we make no accuracy claim, and the setpoints come from the FFT rule. Second, our plan called for a Zephyr k_timer on the MCU; every MCU result uses the Arduino sketch’s micros() schedule with a sleep and a final spin. Third, three explanations are consistent with the data but untested: idle-state wake-up making idle Linux slower than loaded Linux, an early test where mlockall looked worse, and the kernel work landing on the reserved core. Fourth, the kernel is the stock PREEMPT kernel, not PREEMPT_RT, which would likely narrow the gap for SCHED_FIFO. The scope is also limited: one board set, an emulated drive, two repeats per realistic condition, and 10,000-cycle MCU runs.
 
-## 15. Conclusion
+## 14. Conclusion
 
 About 1.5 minutes. Our four findings, then the answer to the question in the title. One: SCHED_FIFO protects the loop against busy programs but not against the kernel’s interrupt and softirq work, so under network traffic plus the CNN every Linux configuration missed the 1 ms deadline. Two: reserving a core by affinity alone made it worse, because the kernel placed its own work on that core. Three: the real-time MCU kept every tick within about 10 µs at every load level and delivered all 1,920 speed commands to the emulated drive. Four: on the MCU, giving the loop priority over the communication thread cut the IPC cost about 100-fold. So: analytics on Linux, the loop that acts on the machine on the real-time core, and the loop at the top priority there. Likely questions: why not PREEMPT_RT (not tested); why MCU runs are shorter (MCU memory, so we compare per 10,000-cycle block); how MCU lateness is measured (DWT counter, period fitted, relative to the best cycle, the same definition as Linux).

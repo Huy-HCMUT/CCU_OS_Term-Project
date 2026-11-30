@@ -1,26 +1,55 @@
-<section id="headline" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<section id="headline" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:24px">
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Results · realistic load</p>
-<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Under network + CNN, only the MCU stays far below 1 ms</h2>
-<div style="display:flex;gap:32px;align-items:center">
-<div style="background:#FFFFFF;border-radius:16px;padding:16px">
-<img src="/_blob/3a83102086ee135e37733087a1065f38" alt="Typical worst case per 10,000 ticks with 95 percent intervals for A, B, B-iso and C under rnet, rdeploy and rboth, log scale with the 1 ms deadline: under rboth A 5.6 ms, B-iso 1.5 ms, B 312 microseconds, C 9.1 microseconds" style="width:1000px;height:589px;object-fit:contain">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Under network + CNN, every Linux setup missed 1 ms</h2>
+<div style="display:flex;gap:28px;align-items:center">
+<div style="background:#FFFFFF;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px">
+<img src="/_blob/3a83102086ee135e37733087a1065f38" alt="Typical worst case per 10,000 ticks with 95 percent intervals for A, B, B-iso and C under rnet, rdeploy and rboth, log scale with the 1 ms deadline: under rboth A 5.6 ms, B-iso 1.5 ms, B 312 microseconds, C 9.1 microseconds" style="width:780px;height:460px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3;padding:4px 8px 6px"><b style="color:#C2410C">Takeaway:</b> add network traffic and every Linux setup reaches 1 ms; the MCU stays near 10 µs.</p>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-direction:column;gap:4px;background:#14213D;color:#F7F6F2;padding:20px 24px;border-radius:12px">
-<p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1">34×</p>
-<p style="font-size:24px;line-height:1.35;color:#C9D1E0">C below B under rboth (range 18–103×)</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:8px;background:#14213D;color:#F7F6F2;padding:16px 24px;border-radius:12px">
+<h3 style="font-size:24px;font-weight:600;color:#F59E5B">What we test</h3>
+<p style="font-size:22px;line-height:1.35">Real edge load on Linux: Wi-Fi traffic, a CNN, then both at once, with the same 10&nbsp;ms loop.</p>
+<h3 style="font-size:24px;font-weight:600;color:#F59E5B">How to read it</h3>
+<p style="font-size:22px;line-height:1.35">Each dot = the typical worst tick per 10,000 ticks; lower is better. Above the dashed line = missed 1 ms.</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:4px;background:#14213D;color:#F7F6F2;padding:20px 24px;border-radius:12px">
-<p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1">619×</p>
-<p style="font-size:24px;line-height:1.35;color:#C9D1E0">C below A under rboth (528–797×)</p>
+<div style="display:flex;gap:14px">
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#FFFFFF;padding:12px 20px;border-radius:12px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:44px;font-weight:600;line-height:1">34×</p>
+<p style="font-size:20px;line-height:1.3;color:#4A5568">C below B, both loads</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:4px;background:#FFFFFF;padding:20px 24px;border-radius:12px">
-<p style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:600;line-height:1">19×</p>
-<p style="font-size:24px;line-height:1.35;color:#4A5568">smallest gap: C below B, CNN alone (16–24×)</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;background:#FFFFFF;padding:12px 20px;border-radius:12px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:44px;font-weight:600;line-height:1">619×</p>
+<p style="font-size:20px;line-height:1.3;color:#4A5568">C below A, both loads</p>
 </div>
 </div>
+<p style="font-size:24px;background:#FFFFFF;border-left:8px solid #eb6834;padding:12px 20px;border-radius:12px"><b>Network breaks B:</b> 0 misses with the CNN alone</p>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Dot: median worst case of 10,000-tick blocks; bar: 95 % bootstrap interval (C: its 2 blocks) · headline_stats.md</p>
+</div>
+<div style="display:flex;gap:14px;align-items:stretch">
+<p style="width:170px;font-size:24px;font-weight:600;line-height:1.3;align-self:center">Missed 1 ms<br>under rboth</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;background:#FFFFFF;border-left:8px solid #2a78d6;padding:10px 18px;border-radius:10px">
+<p style="font-size:20px;color:#6B7280">A · Linux default</p>
+<p style="font-size:32px;font-weight:600;line-height:1.1">3.5 %</p>
+<p style="font-size:20px;color:#4A5568">worst 10.7 ms</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;background:#FFFFFF;border-left:8px solid #eb6834;padding:10px 18px;border-radius:10px">
+<p style="font-size:20px;color:#6B7280">B · SCHED_FIFO</p>
+<p style="font-size:32px;font-weight:600;line-height:1.1">0.025 %</p>
+<p style="font-size:20px;color:#4A5568">1 tick in 4,000 · worst 1.54 ms</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;background:#FFFFFF;border-left:8px solid #6250d6;padding:10px 18px;border-radius:10px">
+<p style="font-size:20px;color:#6B7280">B-iso · reserved core</p>
+<p style="font-size:32px;font-weight:600;line-height:1.1">0.23 %</p>
+<p style="font-size:20px;color:#4A5568">worst 1.72 ms</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;background:#FFFFFF;border-left:8px solid #1baf7a;padding:10px 18px;border-radius:10px">
+<p style="font-size:20px;color:#6B7280">C · Zephyr MCU</p>
+<p style="font-size:32px;font-weight:600;line-height:1.1">0 of 20,000</p>
+<p style="font-size:20px;color:#4A5568">at most 0.015 % · worst 10.5 µs</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Chart: median block worst case, 95 % interval · row: 2 runs each; C’s zero is a 95 % bound · headline_stats.md</p>
 <p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">8</p>
-<aside>About 2 minutes. Compared fairly, per 10,000 ticks. Default Linux sits in the milliseconds whenever the CNN runs. SCHED_FIFO crosses the deadline once network traffic is added. The reserved core is worse than plain SCHED_FIFO. The MCU stays near 10 µs everywhere. The ratios come with ranges: the gap to SCHED_FIFO is large but its exact size is uncertain.</aside>
+<aside>About 2 minutes. Compared fairly, per 10,000 ticks: default Linux sits in the milliseconds whenever the CNN runs; under rboth the reserved core is above the deadline and SCHED_FIFO’s worst blocks cross it; the MCU stays near 10 µs everywhere. The bottom row counts misses under rboth: every Linux setup missed, even SCHED_FIFO, about 1 tick in 4,000, and it is the network that breaks it (0 misses under the CNN alone). The MCU’s 0 misses only bound its rate at 0.015 %; the stronger evidence is its 10 µs worst case. The demo will show the same contrast.</aside>
 </section>

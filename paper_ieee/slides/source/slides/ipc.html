@@ -11,19 +11,24 @@
 <p style="flex:1;font-size:24px;background:#FFFFFF;border:2px solid #C2410C;padding:14px 18px;border-radius:12px"><b>Drive</b> · 500 Hz PWM command</p>
 </div>
 <div style="display:flex;gap:32px;align-items:center">
-<div style="background:#FFFFFF;border-radius:16px;padding:12px">
-<img src="/_blob/10dd5b7ce47c73e8dda391c48a05147f" alt="Per load tier, the time from tick to the drive seeing the command, 1.5 to 4.1 ms with median about 2.8 ms at every tier, and the Linux to MCU round trip at the 99th percentile, 12.8 ms idle rising to 15.7 ms under rboth" style="width:1000px;height:460px;object-fit:contain">
+<div style="background:#FFFFFF;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px">
+<img src="/_blob/10dd5b7ce47c73e8dda391c48a05147f" alt="Per load tier, the time from tick to the drive seeing the command, 1.5 to 4.1 ms with median about 2.8 ms at every tier, and the Linux to MCU round trip at the 99th percentile, 12.8 ms idle rising to 15.7 ms under rboth" style="width:913px;height:420px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3;padding:4px 8px 6px"><b style="color:#C2410C">Takeaway:</b> the drive delay stays flat at every load; only the setpoint’s trip from Linux grows.</p>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:18px">
-<div style="display:flex;flex-direction:column;gap:4px;background:#14213D;color:#F7F6F2;padding:18px 24px;border-radius:12px">
-<p style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1">1,920</p>
-<p style="font-size:24px;line-height:1.35;color:#C9D1E0">commands: 0 lost, 0 wrong, 0 extra</p>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:8px;background:#14213D;color:#F7F6F2;padding:16px 22px;border-radius:12px">
+<h3 style="font-size:24px;font-weight:600;color:#F59E5B">What we test</h3>
+<p style="font-size:22px;line-height:1.35">Does every speed command get from Linux to the drive, and how long does it take, at each load?</p>
+<h3 style="font-size:24px;font-weight:600;color:#F59E5B">How to read it</h3>
+<p style="font-size:22px;line-height:1.35">Green bar = tick to the drive seeing it (dot = median). Blue diamond = Linux to MCU round trip. Further right = longer.</p>
 </div>
-<p style="font-size:24px;line-height:1.4;color:#4A5568"><b style="color:#14213D">Tick → drive stays 1.5–4.1 ms</b> at every load: set by the PWM, not by Linux.</p>
-<p style="font-size:24px;line-height:1.4;color:#4A5568"><b style="color:#14213D">Linux load only delays the setpoint</b> (up to 15.7 ms); the loop never waits for it.</p>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FFFFFF;padding:14px 22px;border-radius:12px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:52px;font-weight:600;line-height:1">1,920</p>
+<p style="font-size:22px;color:#4A5568">commands: 0 lost, 0 wrong, 0 extra</p>
+</div>
 </div>
 </div>
 <p style="position:absolute;left:128px;bottom:64px;width:1480px;font-size:24px;color:#6B7280">Setpoint and sequence number share one aligned 32-bit word: no lock, never torn · results/phase6b/drive.md</p>
-<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">12</p>
-<aside>About 2 minutes. Follow one command from left to right. The drive board checked all 1,920: none lost, wrong or duplicated. The green bars do not move with load because the PWM sets that delay. Only the setpoint’s trip from Linux grows under load, and the loop never waits for it.</aside>
+<p style="position:absolute;right:128px;bottom:52px;font-size:44px;font-weight:600;line-height:1;color:#C2410C">11</p>
+<aside>About 1.5 minutes. Point at the 1,920: the drive board checked every command, none lost, wrong or duplicated. The green bars do not move with load because the PWM sets that delay; only the setpoint’s trip from Linux grows, and the loop never waits for it. Keep it short: the demo’s first clip shows the commands arriving.</aside>
 </section>
