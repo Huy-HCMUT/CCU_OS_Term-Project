@@ -347,3 +347,66 @@ def test_load_strip_and_cnn_label(tmp_path):
             assert strips[0].get_zorder() < min(c.get_zorder() for c in ax.collections)
     finally:
         plt.close(fig)
+
+
+def test_footer_names_every_recording_date(tmp_path):
+    import matplotlib.pyplot as plt
+
+    take_a = tmp_path / "take1_A"
+    take_b = tmp_path / "take1_B"
+    take_c = tmp_path / "take2_C"
+    _write_ab_take(take_a, "A", take_num=1, origin_ns=10_000_000_000, load_offset_s=30.0, misses_after_load=40, worst_after_us=6000.0)
+    _write_ab_take(take_b, "B", take_num=1, origin_ns=20_000_000_000, load_offset_s=30.4, misses_after_load=0, worst_after_us=800.0)
+    _write_c_take(take_c, take_num=2, a_ns=30_000_000_000.0, b_ns=10_000_500.0, load_offset_s=29.8, c_worst_us=10.0)
+    lanes = [demo_take.ab_lane(take_a, "A"), demo_take.ab_lane(take_b, "B"), demo_take.c_lane(take_c)]
+
+    def footer() -> str:
+        fig, _, _ = demo_take._make_figure(lanes)
+        try:
+            return next(t.get_text() for t in fig.texts if t.get_text().startswith("Three separate runs"))
+        finally:
+            plt.close(fig)
+
+    # same day for all three: the original sentence
+    for ln in lanes:
+        ln.take_log["date_iso"] = "2026-11-27T15:00:00"
+    assert footer().startswith("Three separate runs on our Arduino UNO Q, recorded 2026-11-27, one after the other with the same load.\n")
+
+    # C on another day (as with take C2): every date named, no "one after the other"
+    lanes[2].take_log["date_iso"] = "2026-11-29T23:56:01"
+    first = footer().split("\n")[0]
+    assert first == "Three separate runs on our Arduino UNO Q with the same load, recorded 2026-11-27 (A, B) and 2026-11-29 (C)."
+
+    # three different days
+    lanes[1].take_log["date_iso"] = "2026-11-28T10:00:00"
+    assert footer().split("\n")[0].endswith("recorded 2026-11-27 (A), 2026-11-28 (B) and 2026-11-29 (C).")
+
+
+def test_deadline_label_left_of_load_on(tmp_path):
+    import matplotlib.pyplot as plt
+
+    take_a = tmp_path / "take1_A"
+    take_b = tmp_path / "take1_B"
+    take_c = tmp_path / "take1_C"
+    _write_ab_take(take_a, "A", take_num=1, origin_ns=10_000_000_000, load_offset_s=30.0, misses_after_load=40, worst_after_us=6000.0)
+    _write_ab_take(take_b, "B", take_num=1, origin_ns=20_000_000_000, load_offset_s=30.4, misses_after_load=0, worst_after_us=800.0)
+    _write_c_take(take_c, take_num=1, a_ns=30_000_000_000.0, b_ns=10_000_500.0, load_offset_s=29.8, c_worst_us=10.0)
+    lanes = [demo_take.ab_lane(take_a, "A"), demo_take.ab_lane(take_b, "B"), demo_take.c_lane(take_c)]
+
+    fig, draw_at, _ = demo_take._make_figure(lanes)
+    try:
+        draw_at(100.0)
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        t_load_min = min(ln.t_load_s for ln in lanes)
+        for cfg, ax in zip(("A", "B", "C"), fig.axes):
+            labels = [t for t in ax.texts if t.get_text() == "1 ms deadline"]
+            assert len(labels) == 1, f"{cfg}: expected one deadline label"
+            b = labels[0].get_window_extent(renderer=renderer)
+            ax_box = ax.get_window_extent(renderer=renderer)
+            x_load_px = ax.transData.transform((t_load_min, demo_take.DEADLINE_US))[0]
+            # inside the lane, and entirely in the no-load part, so it can't cover a tick under load
+            assert b.x0 >= ax_box.x0 and b.y1 <= ax_box.y1, f"{cfg} deadline label outside the lane"
+            assert b.x1 < x_load_px, f"{cfg} deadline label reaches the load-on part"
+    finally:
+        plt.close(fig)

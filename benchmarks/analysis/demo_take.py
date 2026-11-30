@@ -324,6 +324,18 @@ def _build_summary_md(
     return "\n".join(lines)
 
 
+def _recorded_sentence(lanes: list[Lane]) -> str:
+    """First footer sentence, with the recording date of every lane (the takes may come from different days)."""
+    by_date: dict[str, list[str]] = {}
+    for ln in lanes:
+        d = str((ln.take_log or {}).get("date_iso", ""))[:10] or "unknown date"
+        by_date.setdefault(d, []).append(ln.config)
+    if len(by_date) == 1:
+        return f"Three separate runs on our Arduino UNO Q, recorded {next(iter(by_date))}, one after the other with the same load."
+    parts = [f"{d} ({', '.join(cfgs)})" for d, cfgs in by_date.items()]
+    return f"Three separate runs on our Arduino UNO Q with the same load, recorded {', '.join(parts[:-1])} and {parts[-1]}."
+
+
 def _make_figure(lanes: list[Lane]):
     import matplotlib
     matplotlib.use("Agg")
@@ -343,7 +355,6 @@ def _make_figure(lanes: list[Lane]):
 
     t_end = max(float(ln.t_s[-1]) for ln in lanes)
     x_max = float(math.ceil(t_end))
-    date_str = str((lanes[0].take_log or {}).get("date_iso", ""))[:10] or "unknown"
 
     fig = plt.figure(figsize=(19.2, 10.8), dpi=100, facecolor=BG)  # 1920 x 1080: shown full screen (D15)
     title_txt = "Same board, same load: two Linux loops vs the MCU loop"
@@ -359,7 +370,7 @@ def _make_figure(lanes: list[Lane]):
     )
 
     footer_txt = (
-        f"Three separate runs on our Arduino UNO Q, recorded {date_str}, one after the other with the same load.\n"
+        f"{_recorded_sentence(lanes)}\n"
         "Drawn from the runs' logs at real speed · each lane starts at its loop's first tick · "
         "lateness relative to each loop's best tick."
     )
@@ -384,13 +395,14 @@ def _make_figure(lanes: list[Lane]):
             ax.spines[spine].set_visible(False)
 
         ax.axhline(DEADLINE_US, color=INK, alpha=0.9, lw=2, ls="--", zorder=2)
+        # Left end, in the no-load part of the lane: at the right end the label covered late ticks (96-100 s).
         ax.text(
-            x_max * 0.99,
+            x_max * 0.01,
             DEADLINE_US * 1.15,
             "1 ms deadline",
             fontsize=16,
             color=INK,
-            ha="right",
+            ha="left",
             va="bottom",
             bbox=label_bbox,
             zorder=5,
