@@ -10,8 +10,8 @@ The clips are not cut or scaled; they are re-encoded only so that all four parts
 H.264 stream. The cards fade in and out. There is no audio: the presenter narrates live.
 
 Narration captions: one at a time, timed to what is on screen, so the presenter can read
-them out. During the drive-board clip they sit in a large box at the bottom left, over the
-table below the board and its light; during the
+them out. During the drive-board clip they sit in a large box at the bottom right, under the
+command chart and as wide as it; during the
 plot and the closing card, in a small box at the bottom right, below the axes. Neither box
 covers data. The title card has none. Their numbers come from results/demo/video/demo_summary.md. --no-captions
 builds the clean version.
@@ -51,9 +51,10 @@ PAD_X = 20
 # Bottom right, below the plot's axes (ticks end at y ~970) and right of its x-axis label
 # (ends at x ~1205); also clear of the closing card's text.
 SMALL = Box(x=1240, y=986, w=660, h=84, font_px=24, line_px=30, max_lines=2)
-# Bottom left of the drive-board clip, over the table below the board (the board ends at
-# y ~760) and left of the controller board in the corner of the camera picture (x > ~650).
-LARGE = Box(x=16, y=836, w=630, h=230, font_px=40, line_px=50, max_lines=4)
+# Bottom right of the drive-board clip, under the command chart's legend (ends at y ~825),
+# as wide as the chart (x ~1013 to ~1873). The clip's own end line ("240 speed commands
+# sent ...", y ~935-965) appears from ~99 s, when no caption is shown.
+LARGE = Box(x=1013, y=840, w=860, h=226, font_px=42, line_px=54, max_lines=4)
 BOXES = {"led": LARGE, "plot": SMALL, "closing": SMALL}
 
 
@@ -76,7 +77,7 @@ CAPTIONS = [
     Caption("led", 46, 70, "Linux analyses the vibration and picks the speed; the MCU loop sends it to board 3."),
     Caption("led", 70, 84, "The pattern repeats with each pass through the bearing data: normal, inner race, ball, outer race."),
     Caption("led", 84, 98.5, "Under load the light shows the same pattern as before: the commands keep coming."),
-    Caption("led", 98.5, LED_S, "Every command reached the drive: 240 sent, none lost, none wrong."),
+    # from ~99 s the clip itself shows "240 speed commands sent, 0 lost, 0 wrong": no caption
     Caption("plot", 0, 9, "One lane per loop: A Linux default (blue), B real-time priority (purple), C the MCU (green)."),
     Caption("plot", 9, 20, "Each dot is one tick; higher is later. The dashed line is the 1 ms deadline."),
     Caption("plot", 20, 30, "No load yet: all three stay below the deadline. The load comes on at 30 s."),

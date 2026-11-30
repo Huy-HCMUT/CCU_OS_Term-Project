@@ -30,15 +30,15 @@ def test_captions_one_at_a_time_inside_their_part():
     assert windows[-1][1] <= total
     assert all(c.part != "title" for c in CAPTIONS)
     led = [w for c, w in zip(CAPTIONS, windows) if c.part == "led"]
-    assert led[0][0] == 6.0 and led[-1][1] == pytest.approx(6.0 + LED_S)
+    assert led[0][0] == 6.0 and led[-1][1] == pytest.approx(6.0 + 98.5)
 
 
 def test_overlays_chain_and_timing():
-    caps = [(Path("a.png"), 6.0, 17.0, 16, 836), (Path("b.png"), 120.0, 130.0, 1240, 986)]
+    caps = [(Path("a.png"), 6.0, 17.0, 1013, 840), (Path("b.png"), 120.0, 130.0, 1240, 986)]
     cmd = build_command(*PARTS, Path("o.mp4"), 6.0, 15.0, 0.5, 20, caps)
     graph = cmd[cmd.index("-filter_complex") + 1]
     assert "[v0][4:v]overlay" in graph and "[v1][5:v]overlay" in graph
-    assert "overlay=x=16:y=836:enable='between(t,6.0,17.0)'" in graph
+    assert "overlay=x=1013:y=840:enable='between(t,6.0,17.0)'" in graph
     assert "overlay=x=1240:y=986" in graph
     assert cmd[cmd.index("-map") + 1] == "[v2]"
 
