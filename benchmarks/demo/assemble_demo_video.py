@@ -9,9 +9,11 @@ Inputs (defaults under results/demo/):
 The clips are not cut or scaled; they are re-encoded only so that all four parts share one
 H.264 stream. The cards fade in and out. There is no audio: the presenter narrates live.
 
-Narration captions: one at a time, in a box at the bottom right, timed to what is on screen,
-so the presenter can read them out. The box sits below the clips' axes and end lines, so it
-covers no data. Their numbers come from results/demo/video/demo_summary.md. --no-captions
+Narration captions: one at a time, timed to what is on screen, so the presenter can read
+them out. During the drive-board clip they sit in a large box at the upper left, over the
+top of the camera picture (table and breadboard, above the board and its light); during the
+plot and the closing card, in a small box at the bottom right, below the axes. Neither box
+covers data. The title card has none. Their numbers come from results/demo/video/demo_summary.md. --no-captions
 builds the clean version.
 
   python benchmarks/demo/assemble_demo_video.py [--demo results/demo] [--out results/demo/video/m3_demo_full.mp4]
@@ -33,10 +35,26 @@ FPS = 30
 W, H = 1920, 1080
 LED_S, PLOT_S = 102.1, 103.1  # clip lengths (s)
 
-# Caption box: bottom right, below the clips' axes (plot ticks end at y ~970, the
-# drive line at y ~965), right of the plot's x-axis label (ends at x ~1205).
-BOX_W, BOX_H, BOX_RIGHT, BOX_BOTTOM = 660, 84, 20, 10
-FONT_PX, LINE_PX, PAD_X, PAD_Y = 24, 30, 20, 12
+
+@dataclass(frozen=True)
+class Box:
+    x: int
+    y: int
+    w: int
+    h: int
+    font_px: int
+    line_px: int
+    max_lines: int
+
+
+PAD_X = 20
+# Bottom right, below the plot's axes (ticks end at y ~970) and right of its x-axis label
+# (ends at x ~1205); also clear of the closing card's text.
+SMALL = Box(x=1240, y=986, w=660, h=84, font_px=24, line_px=30, max_lines=2)
+# Upper left of the drive-board clip, under its "Board 3" label (ends at y ~64) and above
+# the board itself (starts at y ~300).
+LARGE = Box(x=16, y=78, w=928, h=200, font_px=42, line_px=54, max_lines=3)
+BOXES = {"led": LARGE, "plot": SMALL, "closing": SMALL}
 
 
 @dataclass(frozen=True)
@@ -51,7 +69,6 @@ class Caption:
 # from ~99 s; in plot, load on at ~30.4 s, B's 6.95 ms tick by 33 s, B's later misses from ~82 s.
 # Clip 2 text makes no timing claim (no "on time", "real time", "10 ms" or "detects").
 CAPTIONS = [
-    Caption("title", 0, 6, "Recorded on our bench. First the drive board, then the three loops."),
     Caption("led", 0, 11, "Board 3 stands in for the motor drive. Its light shows each speed command it receives."),
     Caption("led", 11, 20, "Green: 100 % speed. Outer-race fault in the bearing data: the command drops to 60 %, red."),
     Caption("led", 20, 31, "When the fault signal sits at the threshold, the speed flips each window: the flicker."),
@@ -98,14 +115,14 @@ def caption_windows(captions: list[Caption], title_s: float, closing_s: float) -
     return out
 
 
-def find_font(explicit: Path | None):
+def find_font(explicit: Path | None, size: int):
     from PIL import ImageFont
     paths = [explicit] if explicit else [Path(p) for p in FONT_CANDIDATES]
     for p in paths:
         if p and p.exists():
-            return ImageFont.truetype(str(p), FONT_PX)
+            return ImageFont.truetype(str(p), size)
     import matplotlib  # ships DejaVu Sans
-    return ImageFont.truetype(str(Path(matplotlib.__file__).parent / "mpl-data/fonts/ttf/DejaVuSans.ttf"), FONT_PX)
+    return ImageFont.truetype(str(Path(matplotlib.__file__).parent / "mpl-data/fonts/ttf/DejaVuSans.ttf"), size)
 
 
 def wrap(text: str, font, width: int) -> list[str]:
@@ -120,32 +137,32 @@ def wrap(text: str, font, width: int) -> list[str]:
     return lines + [line]
 
 
-def render_caption(text: str, font, path: Path) -> None:
+def render_caption(text: str, font, box: Box, path: Path) -> None:
     from PIL import Image, ImageDraw
-    lines = wrap(text, font, BOX_W - 2 * PAD_X)
-    if len(lines) > 2:
-        raise ValueError(f"caption needs {len(lines)} lines, at most 2 fit: {text!r}")
-    img = Image.new("RGBA", (BOX_W, BOX_H), (0, 0, 0, 0))
+    lines = wrap(text, font, box.w - 2 * PAD_X)
+    if len(lines) > box.max_lines:
+        raise ValueError(f"caption needs {len(lines)} lines, at most {box.max_lines} fit: {text!r}")
+    img = Image.new("RGBA", (box.w, box.h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, BOX_W - 1, BOX_H - 1), radius=10, fill=(11, 19, 36, 230),
-                        outline=(245, 158, 91, 255), width=2)
-    top = (BOX_H - LINE_PX * len(lines)) // 2
+    d.rounded_rectangle((0, 0, box.w - 1, box.h - 1), radius=12, fill=(11, 19, 36, 235),
+                        outline=(245, 158, 91, 255), width=3 if box is LARGE else 2)
+    top = (box.h - box.line_px * len(lines)) // 2
     for i, line in enumerate(lines):
-        d.text((PAD_X, top + i * LINE_PX + (LINE_PX - FONT_PX) // 2 - 2), line, font=font, fill=(247, 246, 242, 255))
+        d.text((PAD_X, top + i * box.line_px + (box.line_px - box.font_px) // 2 - 2), line,
+               font=font, fill=(247, 246, 242, 255))
     img.save(path)
 
 
 def build_command(title: Path, led: Path, plot: Path, closing: Path, out: Path,
                   title_s: float, closing_s: float, fade_s: float, crf: int,
-                  captions: list[tuple[Path, float, float]] = ()) -> list[str]:
+                  captions: list[tuple[Path, float, float, int, int]] = ()) -> list[str]:
     def card(seconds: float) -> str:
         return (f"scale={W}:{H},setsar=1,format=yuv420p,"
                 f"fade=t=in:st=0:d={fade_s},fade=t=out:st={seconds - fade_s}:d={fade_s}")
     clip = f"fps={FPS},setsar=1,format=yuv420p"
     graph = (f"[0:v]{card(title_s)}[t];[1:v]{clip}[l];[2:v]{clip}[p];[3:v]{card(closing_s)}[c];"
              "[t][l][p][c]concat=n=4:v=1:a=0[v0]")
-    x, y = W - BOX_W - BOX_RIGHT, H - BOX_H - BOX_BOTTOM
-    for i, (_, start, end) in enumerate(captions):
+    for i, (_, start, end, x, y) in enumerate(captions):
         graph += (f";[v{i}][{4 + i}:v]overlay=x={x}:y={y}:"
                   f"enable='between(t,{start},{end})'[v{i + 1}]")
     last = f"[v{len(captions)}]"
@@ -154,7 +171,7 @@ def build_command(title: Path, led: Path, plot: Path, closing: Path, out: Path,
         return ["-loop", "1", "-framerate", str(FPS), "-t", str(seconds), "-i"]
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
            *still(title_s), str(title), "-i", str(led), "-i", str(plot), *still(closing_s), str(closing)]
-    for png, _, _ in captions:
+    for png, *_ in captions:
         cmd += ["-i", str(png)]
     return cmd + ["-filter_complex", graph, "-map", last, "-an",
                   "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p",
@@ -189,11 +206,11 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         overlays = []
         if not args.no_captions:
-            font = find_font(args.font)
             for i, (cap, (start, end)) in enumerate(zip(CAPTIONS, caption_windows(CAPTIONS, args.title_s, args.closing_s))):
+                box = BOXES[cap.part]
                 png = Path(tmp) / f"caption_{i:02d}.png"
-                render_caption(cap.text, font, png)
-                overlays.append((png, start, end))
+                render_caption(cap.text, find_font(args.font, box.font_px), box, png)
+                overlays.append((png, start, end, box.x, box.y))
         cmd = build_command(*parts, out, args.title_s, args.closing_s, args.fade_s, args.crf, overlays)
         subprocess.run(cmd, check=True)
     print(f"wrote {out}")
