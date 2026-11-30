@@ -50,7 +50,7 @@ About 2 minutes. Follow one command from left to right. The drive board checked 
 
 ## 13. Recorded demo: watch the deadline hold while Linux is busy
 
-About 3 minutes. Say first that the demo was recorded on our bench and nothing runs live: each loop ran alone for 100 s on the same board with the same load, switched on after 30 s, and the paper’s numbers come from 30-minute runs with 2 repeats. Tell the room what to watch (the light, then the three lanes after the yellow line), then play the video, about 2.5 minutes. If the file will not play, show the replay of the paper’s runs instead.
+About 4 minutes. Say first that the demo was recorded on our bench and nothing runs live: each loop ran alone for 100 s on the same board with the same load, switched on after 30 s, and the paper’s numbers come from 30-minute runs with 2 repeats. Tell the room what to watch (the light, then the three lanes after the yellow line), then play the video, just under 4 minutes. If the file will not play, show the replay of the paper’s runs instead.
 
 ## 14. What our results do not show
 
