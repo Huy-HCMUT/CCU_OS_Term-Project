@@ -54,4 +54,8 @@ About 1.5 minutes. Before we finish, four things our results don’t show. One: 
 
 ## 14. Conclusion
 
-About 1.5 minutes. Four findings. One: the VIP setting on Linux beats busy programs, but not the kernel’s own work; with network plus the AI model, every Linux setup missed the deadline. Two: reserving a core made it worse, because the kernel moved its own work onto it. Three: the microcontroller kept every tick within about 10 microseconds, and all 1,920 commands arrived. Four: on the microcontroller, one priority setting made a hundred-times difference. So, can one board run heavy analytics and still hit a 10 millisecond deadline? Yes, if you split the work: analytics on Linux, and the control loop on the real-time chip, at the top priority there. Thank you. Any questions?
+About 1.5 minutes. Four findings. One: the VIP setting on Linux beats busy programs, but not the kernel’s own work; with network plus the AI model, every Linux setup missed the deadline. Two: reserving a core made it worse, because the kernel moved its own work onto it. Three: the microcontroller kept every tick within about 10 microseconds, and all 1,920 commands arrived. Four: on the microcontroller, one priority setting made a hundred-times difference. So, can one board run heavy analytics and still hit a 10 millisecond deadline? Yes, if you split the work: analytics on Linux, and the control loop on the real-time chip, at the top priority there. Then go to the last slide: thank you and questions.
+
+## 15. Thank you
+
+Open the floor. Likely questions: why not the real-time Linux kernel (not tested, it is in our limitations); why the microcontroller runs are shorter (its memory holds only 10,000 ticks, so we compare in blocks of 10,000); how the microcontroller's timing is measured (its hardware cycle counter, same lateness definition as on Linux).
