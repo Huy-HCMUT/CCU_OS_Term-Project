@@ -27,6 +27,9 @@ IMAGES = {
     "a471111d91089cc6a4eedd95824b22f5": "results/slides/mcu_priority.png",
     "10dd5b7ce47c73e8dda391c48a05147f": "results/slides/chain_delay.png",
     "cd06309f2b1b9ec4999fbc253c3da7d5": "results/replay/replay_rboth_r1.png",
+    "a71f53546648dc641d0165b9574d6c57": "results/slides/kernel_cpu3_ipi.png",
+    "141ae455bd80c4dbb5470d8179f5fcda": "results/slides/kernel_cpu3_softirq.png",
+    "f68e48f6d217ac3956c2f2ed5d775944": "results/slides/kernel_cpu3_busy.png",
 }
 ARROW = ('<svg viewBox="0 0 100 50" style="width:{w};height:{h}" aria-hidden="true">'
          '<polygon points="0,15 60,15 60,0 100,25 60,50 60,35 0,35" fill="{c}"/></svg>')

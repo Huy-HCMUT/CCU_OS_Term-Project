@@ -215,6 +215,23 @@ def kernel_cpu3(results: Path, out: Path, plt) -> Path:
     axes[0].legend(loc="upper left", fontsize=17)
     fig.tight_layout(w_pad=2.5)
     path = out / "kernel_cpu3.png"; fig.savefig(path); plt.close(fig)
+    # The same three panels as separate, equally sized images, for slides that space them apart.
+    for k, (name, (title, data)) in enumerate(zip(["ipi", "softirq", "busy"], panels)):
+        fig, ax = plt.subplots(figsize=(5.4, 4.4), dpi=100)
+        for j, s in enumerate(["B", "B-iso"]):
+            vals = [float(data.loc[(s, t)]) for t in tiers]
+            xs = np.arange(len(tiers)) + (j - 0.5) * (w + 0.04)
+            ax.bar(xs, vals, width=w, color=COLORS[s], label=LABELS[s], zorder=2)
+            ax.text(xs[-1], vals[-1], f"{vals[-1]:.0f}", ha="center", va="bottom", fontsize=18, color=INK)
+        ax.set_title(title, fontsize=20, color=INK, loc="left", pad=12)
+        ax.set_xticks(range(len(tiers)), tiers)
+        ax.grid(True, axis="y", color=GRID, lw=1); ax.set_axisbelow(True)
+        ax.tick_params(axis="y", labelsize=17)
+        ax.margins(y=0.12)
+        if k == 0:
+            ax.legend(loc="upper left", fontsize=16)
+        fig.tight_layout()
+        fig.savefig(out / f"kernel_cpu3_{name}.png"); plt.close(fig)
     return path
 
 
