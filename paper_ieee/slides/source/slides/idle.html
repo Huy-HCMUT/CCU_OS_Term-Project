@@ -1,8 +1,9 @@
 <section id="idle" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:22px">
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Why · Linux</p>
 <h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Reserving a core moved the kernel’s work onto it</h2>
-<div style="background:#FFFFFF;border-radius:16px;padding:12px;display:flex;justify-content:center">
-<img src="/_blob/c8579e571dead234f95ae8d48e8c832c" alt="Kernel work on CPU 3 for B and B-iso under rnet, rdeploy and rboth: function-call interrupts per second 60 for B and 654 for B-iso under rboth; softirqs per second 219 and 437; core 3 busy 85 percent for B and 24 percent for B-iso" style="width:1500px;height:425px;object-fit:contain">
+<div style="background:#FFFFFF;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px">
+<img src="/_blob/c8579e571dead234f95ae8d48e8c832c" alt="Kernel work on CPU 3 for B and B-iso under rnet, rdeploy and rboth: function-call interrupts per second 60 for B and 654 for B-iso under rboth; softirqs per second 219 and 437; core 3 busy 85 percent for B and 24 percent for B-iso" style="width:1400px;height:397px;object-fit:contain">
+<div style="display:flex;width:1400px;padding:0 20px 4px 60px;gap:20px"><p style="flex:1;font-size:22px;line-height:1.3"><b style="color:#C2410C">Takeaway:</b> the reserved core gets 11× more requests from other cores</p><p style="flex:1;font-size:22px;line-height:1.3"><b style="color:#C2410C">Takeaway:</b> and twice the network follow-up work</p><p style="flex:1;font-size:22px;line-height:1.3"><b style="color:#C2410C">Takeaway:</b> even though it is mostly idle</p></div>
 </div>
 <div style="display:flex;gap:20px">
 <div style="flex:1.7;display:flex;flex-direction:column;gap:6px;background:#14213D;color:#F7F6F2;padding:16px 24px;border-radius:12px">

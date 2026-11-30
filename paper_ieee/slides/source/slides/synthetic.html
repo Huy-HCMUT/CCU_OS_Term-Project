@@ -2,8 +2,9 @@
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#C2410C">Results · synthetic load (stress-ng)</p>
 <h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Against busy programs, SCHED_FIFO holds the deadline</h2>
 <div style="display:flex;gap:32px;align-items:center">
-<div style="background:#FFFFFF;border-radius:16px;padding:16px">
-<img src="/_blob/47932e683e01b3cd6d6729518d3fbfd4" alt="Worst-case lateness under stress-ng at four load tiers for A, B, B-iso and C on a log scale with the 1 ms deadline: A reaches 5 to 22 ms when loaded, B and B-iso stay between 0.1 and 1 ms, C stays near 8 microseconds" style="width:1000px;height:589px;object-fit:contain">
+<div style="background:#FFFFFF;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px">
+<img src="/_blob/47932e683e01b3cd6d6729518d3fbfd4" alt="Worst-case lateness under stress-ng at four load tiers for A, B, B-iso and C on a log scale with the 1 ms deadline: A reaches 5 to 22 ms when loaded, B and B-iso stay between 0.1 and 1 ms, C stays near 8 microseconds" style="width:917px;height:540px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3;padding:4px 8px 6px"><b style="color:#C2410C">Takeaway:</b> only default Linux misses; SCHED_FIFO beats busy programs, and the MCU never notices.</p>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:10px;background:#14213D;color:#F7F6F2;padding:18px 24px;border-radius:12px">
